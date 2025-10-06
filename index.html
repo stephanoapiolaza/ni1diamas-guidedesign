@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Guía de Diseño Avanzada - Ni Un Día Más</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700&display=swap"
+            rel="stylesheet"
+        />
+        <!-- Chosen Palette: Ni Un Día Más Official (White, Black, Grey) -->
+        <!-- Application Structure Plan: Se rediseña la aplicación con una estructura de dos columnas para mejorar el aprendizaje. La columna izquierda es una navegación fija y temática (Visión, Identidad, Componentes), que permite al usuario enfocarse en una sección a la vez sin perder el contexto. La columna derecha muestra el contenido de la sección activa. Esta arquitectura "tipo dashboard" es superior para una guía de diseño, ya que facilita la consulta rápida y la comparación entre secciones, en lugar de un largo desplazamiento vertical. La interactividad se mantiene y se enmarca dentro de tarjetas de contenido para una mejor organización visual. -->
+        <!-- Visualization & Content Choices: Se mantiene la selección de componentes interactivos del diseño anterior, pero se reorganizan en un flujo más lógico. 1. Visión General (Misión + Principios). 2. Identidad Visual (Colores, Tipografía, Fotografía). 3. Tono de Voz. 4. Componentes de UI. Esta estructura progresa de lo abstracto (la misión) a lo concreto (los botones), guiando al usuario a través de la construcción de la marca. Cada sección de contenido se presenta en "tarjetas" para crear una separación visual clara y mejorar la legibilidad. -->
+        <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+        <style>
+            body {
+                font-family: "Lato", sans-serif;
+                background-color: #f7f7f7;
+            }
+            h1,
+            h2,
+            h3,
+            h4,
+            .font-title {
+                font-family: "Montserrat", sans-serif;
+            }
+            .sidebar-link.active {
+                background-color: #000000;
+                color: #ffffff;
+            }
+            .content-section {
+                scroll-margin-top: 2rem;
+            }
+        </style>
+    </head>
+    <body class="text-black">
+        <div class="flex flex-col md:flex-row min-h-screen">
+            <!-- Sidebar -->
+            <aside
+                class="w-full md:w-64 bg-white border-r border-gray-200 p-8 sticky top-0 h-screen md:flex flex-col hidden"
+            >
+                <h1 class="font-title text-2xl font-bold mb-12">
+                    Ni Un Día Más
+                </h1>
+                <nav class="flex flex-col space-y-3">
+                    <a
+                        href="#vision"
+                        class="sidebar-link font-semibold text-gray-600 hover:bg-gray-100 p-3 rounded-lg transition-colors"
+                        >Visión General</a
+                    >
+                    <a
+                        href="#identidad"
+                        class="sidebar-link font-semibold text-gray-600 hover:bg-gray-100 p-3 rounded-lg transition-colors"
+                        >Identidad Visual</a
+                    >
+                    <a
+                        href="#tono"
+                        class="sidebar-link font-semibold text-gray-600 hover:bg-gray-100 p-3 rounded-lg transition-colors"
+                        >Tono de Voz</a
+                    >
+                    <a
+                        href="#componentes"
+                        class="sidebar-link font-semibold text-gray-600 hover:bg-gray-100 p-3 rounded-lg transition-colors"
+                        >Componentes</a
+                    >
+                </nav>
+                <footer class="mt-auto text-center text-gray-500 text-sm">
+                    <p>&copy; 2025 Ni Un Día Más</p>
+                </footer>
+            </aside>
+
+            <!-- Mobile Header -->
+            <header class="md:hidden sticky top-0 bg-white shadow-md z-50 p-4">
+                <h1 class="font-title text-xl font-bold text-center">
+                    Ni Un Día Más
+                </h1>
+                <nav class="flex justify-center space-x-4 mt-2 border-t pt-2">
+                    <a href="#vision" class="text-sm font-semibold">Visión</a>
+                    <a href="#identidad" class="text-sm font-semibold"
+                        >Identidad</a
+                    >
+                    <a href="#tono" class="text-sm font-semibold">Tono</a>
+                    <a href="#componentes" class="text-sm font-semibold">UI</a>
+                </nav>
+            </header>
+
+            <!-- Main Content -->
+            <main
+                class="flex-1 p-4 sm:p-8 md:p-12 overflow-y-auto"
+                style="scroll-behavior: smooth"
+            >
+                <div class="max-w-4xl mx-auto space-y-12">
+                    <!-- Visión General -->
+                    <section id="vision" class="content-section">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm">
+                            <h2 class="text-3xl font-bold mb-4">
+                                Visión General
+                            </h2>
+                            <p class="text-gray-600 mb-8">
+                                Nuestra misión y los principios que guían cada
+                                una de nuestras acciones.
+                            </p>
+
+                            <div
+                                class="bg-black text-white p-8 rounded-xl mb-8"
+                            >
+                                <h3
+                                    class="text-2xl md:text-3xl font-bold tracking-tight"
+                                >
+                                    El Vínculo es un Derecho
+                                </h3>
+                                <p class="mt-4 max-w-2xl text-gray-300">
+                                    Proteger y restaurar el vínculo fundamental
+                                    entre hijos y progenitores, luchando
+                                    activamente contra la obstaculización de
+                                    visitas y las denuncias falsas que dañan a
+                                    las familias en Chile.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <span class="text-3xl">👁️</span>
+                                    <h4
+                                        class="font-title text-lg font-semibold mt-2 mb-1"
+                                    >
+                                        Transparente
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Claro, directo y sin ambigüedades.
+                                        Nuestra comunicación es honesta.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <span class="text-3xl">🛡️</span>
+                                    <h4
+                                        class="font-title text-lg font-semibold mt-2 mb-1"
+                                    >
+                                        Confiable
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Serio y profesional. Inspiramos
+                                        seguridad y certeza.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <span class="text-3xl">🤝</span>
+                                    <h4
+                                        class="font-title text-lg font-semibold mt-2 mb-1"
+                                    >
+                                        Humano
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Empático y cercano, centrado en el
+                                        bienestar de los niños.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <span class="text-3xl">⚖️</span>
+                                    <h4
+                                        class="font-title text-lg font-semibold mt-2 mb-1"
+                                    >
+                                        Firme
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Decidido y fuerte en nuestra convicción
+                                        y defensa.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Identidad Visual -->
+                    <section id="identidad" class="content-section">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm">
+                            <h2 class="text-3xl font-bold mb-4">
+                                Identidad Visual
+                            </h2>
+                            <p class="text-gray-600 mb-8">
+                                Los elementos centrales que construyen nuestra
+                                apariencia: colores, tipografía y fotografía.
+                            </p>
+
+                            <!-- Colores -->
+                            <div class="mb-8">
+                                <h3
+                                    class="font-title text-xl font-semibold mb-4"
+                                >
+                                    Paleta de Colores
+                                </h3>
+                                <div
+                                    class="grid grid-cols-1 md:grid-cols-3 gap-6"
+                                >
+                                    <div class="text-center">
+                                        <div
+                                            class="w-full h-32 border border-gray-200 rounded-lg"
+                                            style="background-color: #ffffff"
+                                        ></div>
+                                        <h4 class="font-semibold mt-3">
+                                            Blanco
+                                            <span
+                                                class="font-mono text-gray-500"
+                                                >#FFFFFF</span
+                                            >
+                                        </h4>
+                                        <button
+                                            class="copy-color mt-1 text-sm bg-gray-200 text-black px-3 py-1 rounded-full hover:bg-gray-300 transition"
+                                            data-color="#FFFFFF"
+                                        >
+                                            Copiar
+                                        </button>
+                                    </div>
+                                    <div class="text-center">
+                                        <div
+                                            class="w-full h-32 rounded-lg bg-black"
+                                        ></div>
+                                        <h4 class="font-semibold mt-3">
+                                            Negro
+                                            <span
+                                                class="font-mono text-gray-500"
+                                                >#000000</span
+                                            >
+                                        </h4>
+                                        <button
+                                            class="copy-color mt-1 text-sm bg-gray-200 text-black px-3 py-1 rounded-full hover:bg-gray-300 transition"
+                                            data-color="#000000"
+                                        >
+                                            Copiar
+                                        </button>
+                                    </div>
+                                    <div class="text-center">
+                                        <div
+                                            class="w-full h-32 rounded-lg"
+                                            style="background-color: #808080"
+                                        ></div>
+                                        <h4 class="font-semibold mt-3">
+                                            Gris
+                                            <span
+                                                class="font-mono text-gray-500"
+                                                >#808080</span
+                                            >
+                                        </h4>
+                                        <button
+                                            class="copy-color mt-1 text-sm bg-gray-200 text-black px-3 py-1 rounded-full hover:bg-gray-300 transition"
+                                            data-color="#808080"
+                                        >
+                                            Copiar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tipografía -->
+                            <div class="mb-8">
+                                <h3
+                                    class="font-title text-xl font-semibold mb-4"
+                                >
+                                    Tipografía Interactiva
+                                </h3>
+                                <div class="grid lg:grid-cols-2 gap-6">
+                                    <div class="bg-gray-50 p-6 rounded-lg">
+                                        <h4
+                                            class="font-title text-lg font-bold mb-2"
+                                        >
+                                            Títulos: Montserrat
+                                        </h4>
+                                        <p class="text-sm text-gray-600 mb-4">
+                                            Transmite fuerza y claridad.
+                                        </p>
+                                        <div
+                                            id="title-output"
+                                            class="font-title text-3xl font-bold break-words"
+                                        >
+                                            El Vínculo es un Derecho
+                                        </div>
+                                    </div>
+                                    <div class="bg-gray-50 p-6 rounded-lg">
+                                        <h4
+                                            class="font-title text-lg font-bold mb-2"
+                                        >
+                                            Cuerpo: Lato
+                                        </h4>
+                                        <p class="text-sm text-gray-600 mb-4">
+                                            Aporta calidez y legibilidad.
+                                        </p>
+                                        <p
+                                            id="body-output"
+                                            class="break-words text-sm"
+                                            style="line-height: 1.6"
+                                        >
+                                            Entendemos que la obstrucción de
+                                            visitas es una forma de vulneración
+                                            que afecta el desarrollo de los
+                                            niños.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fotografía -->
+                            <div>
+                                <h3
+                                    class="font-title text-xl font-semibold mb-4"
+                                >
+                                    Estilo de Fotografía
+                                </h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    Imágenes en blanco y negro, simbólicas y
+                                    auténticas. Evitar conflictos explícitos.
+                                </p>
+                                <div
+                                    class="grid grid-cols-2 md:grid-cols-3 gap-4"
+                                >
+                                    <img
+                                        src="https://placehold.co/600x400/000000/FFFFFF?text=V%C3%ADnculo"
+                                        alt="Vínculo"
+                                        class="rounded-lg object-cover w-full h-full aspect-video"
+                                    />
+                                    <img
+                                        src="https://placehold.co/600x400/000000/FFFFFF?text=Ausencia"
+                                        alt="Ausencia"
+                                        class="rounded-lg object-cover w-full h-full aspect-video"
+                                    />
+                                    <img
+                                        src="https://placehold.co/600x400/000000/FFFFFF?text=Justicia"
+                                        alt="Justicia"
+                                        class="rounded-lg object-cover w-full h-full aspect-video"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tono de Voz -->
+                    <section id="tono" class="content-section">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm">
+                            <h2 class="text-3xl font-bold mb-4">Tono de Voz</h2>
+                            <p class="text-gray-600 mb-8">
+                                La forma en que nos comunicamos es tan
+                                importante como lo que decimos.
+                            </p>
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <h4
+                                        class="font-title text-lg font-semibold mb-1"
+                                    >
+                                        Claro y Directo
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Lenguaje sencillo, evitando la jerga
+                                        legal.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <h4
+                                        class="font-title text-lg font-semibold mb-1"
+                                    >
+                                        Empático pero Firme
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Comprensivos, pero inquebrantables en la
+                                        defensa.
+                                    </p>
+                                </div>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <h4
+                                        class="font-title text-lg font-semibold mb-1"
+                                    >
+                                        Esperanzador
+                                    </h4>
+                                    <p class="text-sm text-gray-600">
+                                        Enfocados en soluciones y en restablecer
+                                        vínculos.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Componentes -->
+                    <section id="componentes" class="content-section">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm">
+                            <h2 class="text-3xl font-bold mb-4">
+                                Componentes de Interfaz
+                            </h2>
+                            <p class="text-gray-600 mb-8">
+                                Elementos listos para usar que garantizan la
+                                consistencia visual.
+                            </p>
+
+                            <div class="mb-8">
+                                <h3
+                                    class="font-title text-xl font-semibold mb-4"
+                                >
+                                    Botones
+                                </h3>
+                                <div
+                                    class="flex flex-wrap gap-4 items-center bg-gray-50 p-6 rounded-lg"
+                                >
+                                    <button
+                                        class="bg-black text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition"
+                                    >
+                                        Botón Primario
+                                    </button>
+                                    <button
+                                        class="bg-white text-black border border-black font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition"
+                                    >
+                                        Botón Secundario
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3
+                                    class="font-title text-xl font-semibold mb-4"
+                                >
+                                    Ejemplo de Formulario
+                                </h3>
+                                <div class="bg-gray-50 p-6 rounded-lg">
+                                    <form class="space-y-4 max-w-sm">
+                                        <div>
+                                            <label
+                                                for="app-name"
+                                                class="block font-semibold mb-1 text-gray-700 text-sm"
+                                                >Nombre</label
+                                            >
+                                            <input
+                                                type="text"
+                                                id="app-name"
+                                                class="w-full p-3 border border-black rounded-lg focus:ring-1 focus:ring-black focus:border-black transition"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label
+                                                for="app-email"
+                                                class="block font-semibold mb-1 text-gray-700 text-sm"
+                                                >Email</label
+                                            >
+                                            <input
+                                                type="email"
+                                                id="app-email"
+                                                class="w-full p-3 border border-black rounded-lg focus:ring-1 focus:ring-black focus:border-black transition"
+                                            />
+                                        </div>
+                                        <button
+                                            type="submit"
+                                            class="w-full bg-black text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition"
+                                        >
+                                            Enviar
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const copyColorElements =
+                    document.querySelectorAll(".copy-color");
+                copyColorElements.forEach((el) => {
+                    el.addEventListener("click", (e) => {
+                        const button = e.currentTarget;
+                        const colorToCopy = button.dataset.color;
+                        const originalText = button.textContent;
+
+                        const textArea = document.createElement("textarea");
+                        textArea.value = colorToCopy;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(textArea);
+
+                        button.textContent = "¡Copiado!";
+                        button.classList.add("bg-green-500", "text-white");
+                        setTimeout(() => {
+                            button.textContent = originalText;
+                            button.classList.remove(
+                                "bg-green-500",
+                                "text-white",
+                            );
+                        }, 2000);
+                    });
+                });
+
+                // --- Lógica de Navegación Activa ---
+                const sections = document.querySelectorAll(".content-section");
+                const navLinks = document.querySelectorAll(".sidebar-link");
+                const mainContent = document.querySelector("main");
+
+                // Asegurarse que los elementos existen antes de correr el código.
+                if (
+                    !mainContent ||
+                    sections.length === 0 ||
+                    navLinks.length === 0
+                ) {
+                    return;
+                }
+
+                const observer = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            const id = entry.target.getAttribute("id");
+                            const navLink = document.querySelector(
+                                `.sidebar-link[href="#${id}"]`,
+                            );
+
+                            // Si la sección está visible en la pantalla
+                            if (entry.isIntersecting) {
+                                // Remover la clase 'active' de todos los enlaces
+                                navLinks.forEach((link) =>
+                                    link.classList.remove("active"),
+                                );
+                                // Agregar la clase 'active' solo al enlace correspondiente
+                                if (navLink) {
+                                    navLink.classList.add("active");
+                                }
+                            }
+                        });
+                    },
+                    {
+                        root: mainContent, // Observar dentro del contenedor principal que tiene el scroll
+                        threshold: 0.5, // La sección se considera activa cuando el 50% de ella es visible
+                    },
+                );
+
+                // Iniciar la observación para cada sección
+                sections.forEach((section) => {
+                    observer.observe(section);
+                });
+            });
+        </script>
+    </body>
+</html>
